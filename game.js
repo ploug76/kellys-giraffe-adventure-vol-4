@@ -115,15 +115,15 @@ let PADR={act:null,jump:null,dive:null};
 function layoutPad(){const pad=$('pad'),ba=$('bAct'),bj=$('bJump'),bd=$('bDive'),hint=$('swipeHint');if(!pad)return;
  let sz,gap,bot,right;
  if(portrait){const top=gameH,ph=H-top;pad.style.top=top+'px';pad.style.height=ph+'px';
-  sz=Math.round(clamp(Math.min(ph*0.27,W*0.18),54,72));gap=Math.round(sz*0.12);bot=Math.round(clamp(ph*0.07,12,26))+SAFE.b;right=14+SAFE.r;
+  sz=Math.round(clamp(Math.min(ph*0.27,W*0.18),54,72));gap=Math.round(sz*0.12);bot=Math.round(clamp(ph*0.07,12,26))+16+SAFE.b;right=14+SAFE.r;
   hint.style.display='';Object.assign(hint.style,{top:'12px',left:(14+SAFE.l)+'px',right:(sz*3+gap*2+30+SAFE.r)+'px'})}
- else{pad.style.top='0';pad.style.height=H+'px';sz=Math.round(clamp(H*0.15,48,64));gap=Math.round(sz*0.12);bot=12+SAFE.b;right=14+SAFE.r;hint.style.display='none'}
- /* tight N64 diamond (Peter Oct 31): left = ACTION (green), right = JUMP (orange), top = DIVE, bottom slot empty; ~8px between neighbours */
- const d=Math.round((sz+8)/Math.SQRT2);/* centre offset on each axis: diagonal edge gap = 8px */
- const cR=right+sz/2+d,cB=bot+sz/2;/* middle column centre (from right/bottom) */
+ else{pad.style.top='0';pad.style.height=H+'px';sz=Math.round(clamp(H*0.15,48,64));gap=Math.round(sz*0.12);bot=22+SAFE.b;right=14+SAFE.r;hint.style.display='none'}
+ /* Peter Oct 31 11:26 PM: whole pad raised, ACTION (green, left) + JUMP (orange, right) nearly touching (3px gap), DIVE on top centred, lifted to clear them (4px gap) */
+ const h=(sz+3)/2,v=Math.ceil(Math.sqrt((sz+4)*(sz+4)-h*h));/* h: horizontal centre offset; v: DIVE lift */
+ const cR=right+sz/2+h,cB=bot+sz/2;/* middle column centre (from right/bottom) */
  const at=(el,r,b)=>Object.assign(el.style,{width:sz+'px',height:sz+'px',left:'',top:'',right:Math.round(r-sz/2)+'px',bottom:Math.round(b-sz/2)+'px'});
- at(ba,cR+d,cB);at(bj,cR-d,cB);at(bd,cR,cB+d);
- if(portrait)hint.style.right=(right+2*d+sz+10)+'px';
+ at(ba,cR+h,cB);at(bj,cR-h,cB);at(bd,cR,cB+v);
+ if(portrait)hint.style.right=(right+2*h+sz+10)+'px';
  const fs=Math.round(sz*0.25)+'px';ba.style.fontSize=Math.round(sz*0.21)+'px';bj.style.fontSize=fs;bd.style.fontSize=fs;
  requestAnimationFrame(()=>{const r=e=>{const b=e.getBoundingClientRect();return{x:b.left,y:b.top,w:b.width,h:b.height}};PADR.act=r(ba);PADR.jump=r(bj);PADR.dive=r(bd)})}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,120));
