@@ -118,12 +118,12 @@ function layoutPad(){const pad=$('pad'),ba=$('bAct'),bj=$('bJump'),bd=$('bDive')
   sz=Math.round(clamp(Math.min(ph*0.27,W*0.18),54,72));gap=Math.round(sz*0.12);bot=Math.round(clamp(ph*0.07,12,26))+SAFE.b;right=14+SAFE.r;
   hint.style.display='';Object.assign(hint.style,{top:'12px',left:(14+SAFE.l)+'px',right:(sz*3+gap*2+30+SAFE.r)+'px'})}
  else{pad.style.top='0';pad.style.height=H+'px';sz=Math.round(clamp(H*0.15,48,64));gap=Math.round(sz*0.12);bot=12+SAFE.b;right=14+SAFE.r;hint.style.display='none'}
- /* diamond: left = JUMP, right = ACTION, top = DIVE, bottom slot empty */
- const step=sz*0.5+gap*0.5+sz*0.5;/* centre-to-centre of side buttons from middle column */
- const midR=right+sz+gap,midB=bot;/* middle column right offset, side row bottom */
- Object.assign(ba.style,{width:sz+'px',height:sz+'px',left:'',right:right+'px',bottom:midB+'px'});
- Object.assign(bj.style,{width:sz+'px',height:sz+'px',left:'',right:(right+2*(sz+gap))+'px',bottom:midB+'px'});
- Object.assign(bd.style,{width:sz+'px',height:sz+'px',left:'',right:midR+'px',bottom:(midB+sz*0.5+gap+sz*0.5)+'px'});
+ /* tight N64 diamond (Peter Oct 31): left = ACTION (green), right = JUMP (orange), top = DIVE, bottom slot empty; ~8px between neighbours */
+ const d=Math.round((sz+8)/Math.SQRT2);/* centre offset on each axis: diagonal edge gap = 8px */
+ const cR=right+sz/2+d,cB=bot+sz/2;/* middle column centre (from right/bottom) */
+ const at=(el,r,b)=>Object.assign(el.style,{width:sz+'px',height:sz+'px',left:'',top:'',right:Math.round(r-sz/2)+'px',bottom:Math.round(b-sz/2)+'px'});
+ at(ba,cR+d,cB);at(bj,cR-d,cB);at(bd,cR,cB+d);
+ if(portrait)hint.style.right=(right+2*d+sz+10)+'px';
  const fs=Math.round(sz*0.25)+'px';ba.style.fontSize=Math.round(sz*0.21)+'px';bj.style.fontSize=fs;bd.style.fontSize=fs;
  requestAnimationFrame(()=>{const r=e=>{const b=e.getBoundingClientRect();return{x:b.left,y:b.top,w:b.width,h:b.height}};PADR.act=r(ba);PADR.jump=r(bj);PADR.dive=r(bd)})}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,120));
